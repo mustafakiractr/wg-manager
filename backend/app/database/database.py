@@ -89,7 +89,10 @@ async def init_db():
         peer_metadata,
         peer_template,
         session,
-        telegram_settings
+        telegram_settings,
+        email_settings,
+        sync_status,
+        telegram_notification_log
     )
 
     async with engine.begin() as conn:

@@ -363,7 +363,7 @@ async def get_current_user_info(
     """
     return {
         "success": True,
-        "user": {
+        "data": {
             "id": current_user.id,
             "username": current_user.username,
             "email": current_user.email,

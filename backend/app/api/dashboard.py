@@ -11,7 +11,7 @@ from typing import Dict, Any, List
 import logging
 
 from app.database.database import get_db
-from app.api.auth import get_current_user
+from app.security.auth import get_current_user
 from app.models.user import User
 from app.models.ip_pool import IPPool, IPAllocation
 from app.models.peer_template import PeerTemplate

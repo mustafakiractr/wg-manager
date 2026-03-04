@@ -75,7 +75,6 @@ import {
   X,
   TrendingUp,
   Calendar,
-  RefreshCw as RefreshCwIcon,
   Database,
   FileCode,
   Zap,
@@ -2312,7 +2311,7 @@ function Dashboard() {
                     onClick={handleFilterPeerTraffic}
                     className="flex-1 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-1 sm:gap-2"
                   >
-                    <RefreshCwIcon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${loadingTraffic ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${loadingTraffic ? 'animate-spin' : ''}`} />
                     <span className="hidden sm:inline">Filtrele</span>
                     <span className="sm:hidden">Ara</span>
                   </button>
@@ -2357,7 +2356,7 @@ function Dashboard() {
             <div className="flex-1 overflow-y-auto p-3 sm:p-6">
               {loadingTraffic ? (
                 <div className="flex items-center justify-center h-64 sm:h-96">
-                  <RefreshCwIcon className="w-6 h-6 sm:w-8 sm:h-8 animate-spin text-primary-600 dark:text-primary-400" />
+                  <RefreshCw className="w-6 h-6 sm:w-8 sm:h-8 animate-spin text-primary-600 dark:text-primary-400" />
                 </div>
               ) : peerTrafficData.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-64 sm:h-96 text-gray-500 dark:text-gray-400">

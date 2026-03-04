@@ -580,7 +580,7 @@ async def upload_backup(
         os.makedirs(backup_dir, exist_ok=True)
         
         # Benzersiz dosya adı oluştur (timestamp ile)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        timestamp = utcnow().strftime("%Y%m%d_%H%M%S")
         base_name = os.path.splitext(file.filename)[0]
         new_filename = f"{base_name}_{timestamp}{file_ext}"
         file_path = os.path.join(backup_dir, new_filename)

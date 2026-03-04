@@ -63,7 +63,7 @@ const useAuthStore = create(
             if (isDev) console.log('Kullanıcı bilgileri alınıyor...') // Sadece geliştirme ortamında kullanıcı bilgisi isteğini logluyoruz
             const userResponse = await api.get('/auth/me') // /auth/me endpoint'inden oturum açan kullanıcının detaylarını alıyoruz
             if (isDev) console.log('Kullanıcı bilgileri alındı:', userResponse.data) // Gelen kullanıcı verisini debug amaçlı gösteriyoruz
-            set({ user: userResponse.data.user })
+            set({ user: userResponse.data.data })
           } catch (userError) {
             // Kullanıcı bilgileri alınırken hata olursa, detayları sadece geliştirme ortamında logla
             if (isDev) {
@@ -167,7 +167,7 @@ const useAuthStore = create(
           // Kullanıcı bilgilerini al
           try {
             const userResponse = await api.get('/auth/me')
-            set({ user: userResponse.data.user })
+            set({ user: userResponse.data.data })
           } catch (userError) {
             if (isDev) console.error('Kullanıcı bilgileri alınamadı:', userError)
           }
