@@ -92,7 +92,8 @@ async def init_db():
         telegram_settings,
         email_settings,
         sync_status,
-        telegram_notification_log
+        telegram_notification_log,
+        ssh_connection
     )
 
     async with engine.begin() as conn:

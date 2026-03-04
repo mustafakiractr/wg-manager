@@ -27,6 +27,7 @@ import {
   Archive,
   Clock,
   Shield,
+  Terminal,
 } from 'lucide-react'
 import NotificationDropdown from './NotificationDropdown'
 
@@ -157,6 +158,7 @@ function Layout() {
     { path: '/backup', icon: Archive, label: 'Backup Yönetimi' },
     { path: '/settings', icon: SettingsIcon, label: 'Ayarlar' },
     { path: '/system', icon: Shield, label: 'Sistem Bilgisi' },
+    { path: '/ssh', icon: Terminal, label: 'SSH Bağlantıları' },
   ]
 
   // Aktif menü öğesini kontrol et
