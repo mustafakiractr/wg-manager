@@ -3,7 +3,7 @@
  * Kullanıcıların 2FA'yı aktifleştirip devre dışı bırakabilecekleri panel
  */
 import { useState, useEffect } from 'react'
-import { Shield, Key, AlertCircle, CheckCircle, Copy, Download } from 'lucide-react'
+import { Shield, Key, AlertCircle, CheckCircle, Copy, Download, Eye, EyeOff } from 'lucide-react'
 import { useToast } from '../context/ToastContext'
 import api from '../services/api'
 
@@ -22,6 +22,8 @@ function TwoFactorSettings() {
   const [secret, setSecret] = useState('')
   const [verifyCode, setVerifyCode] = useState('')
   const [password, setPassword] = useState('')
+
+  const [showPassword, setShowPassword] = useState(false)
 
   // Backup codes state
   const [backupCodes, setBackupCodes] = useState([])
@@ -62,8 +64,8 @@ function TwoFactorSettings() {
 
     try {
       const response = await api.post('/2fa/enable', {
-        code: verifyCode,
-        password: password,
+        code: verifyCode.trim(),
+        password: password.trim(),
       })
 
       // Yedek kodları kaydet
@@ -251,14 +253,29 @@ function TwoFactorSettings() {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Şifrenizi Girin (Güvenlik)
                 </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="input"
-                  placeholder="••••••••"
-                  required
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="input pr-10"
+                    placeholder="Giriş şifrenizi girin"
+                    autoComplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(v => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2
+                      text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+                  Bu panele giriş yaparken kullandığınız şifre
+                </p>
               </div>
 
               <div className="flex space-x-3">

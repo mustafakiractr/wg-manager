@@ -365,7 +365,7 @@ function IPPoolManagement() {
                     <div className={`p-1.5 sm:p-2 rounded-lg ${
                       pool.is_active
                         ? 'bg-green-100 dark:bg-green-900/30'
-                        : 'bg-gray-100 dark:bg-gray-700'
+                        : 'bg-gray-100 dark:bg-white/[0.06]'
                     }`}>
                       <Network className={`w-4 h-4 sm:w-5 sm:h-5 ${
                         pool.is_active
@@ -385,7 +385,7 @@ function IPPoolManagement() {
                   <div className="flex gap-0.5 sm:gap-1">
                     <button
                       onClick={() => openEditModal(pool)}
-                      className="p-1.5 sm:p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                      className="p-1.5 sm:p-2 hover:bg-gray-100 dark:hover:bg-white/[0.06] rounded-lg transition-colors"
                       title="Düzenle"
                     >
                       <Edit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 dark:text-gray-400" />
@@ -427,7 +427,7 @@ function IPPoolManagement() {
                 </div>
 
                 {/* İstatistikler */}
-                <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 sm:p-3 mb-3 sm:mb-4">
+                <div className="bg-gray-50 dark:bg-white/[0.03] rounded-lg p-2 sm:p-3 mb-3 sm:mb-4 border border-gray-100 dark:border-white/[0.04]">
                   <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                     <span className="text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
                       Kullanım
@@ -436,11 +436,11 @@ function IPPoolManagement() {
                       {usagePercent}%
                     </span>
                   </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 sm:h-2 mb-1.5 sm:mb-2">
+                  <div className="w-full bg-gray-200 dark:bg-white/[0.06] rounded-full h-1.5 sm:h-2 mb-1.5 sm:mb-2">
                     <div
                       className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                        usagePercent >= 90 ? 'bg-red-600' :
-                        usagePercent >= 70 ? 'bg-yellow-600' : 'bg-green-600'
+                        usagePercent >= 90 ? 'bg-red-500' :
+                        usagePercent >= 70 ? 'bg-amber-500' : 'bg-emerald-500'
                       }`}
                       style={{ width: `${Math.min(usagePercent, 100)}%` }}
                     />
@@ -464,7 +464,7 @@ function IPPoolManagement() {
                 </div>
 
                 {pool.description && (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-200 dark:border-gray-700 line-clamp-2">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-100 dark:border-white/[0.04] line-clamp-2">
                     {pool.description}
                   </p>
                 )}
@@ -632,7 +632,7 @@ function IPPoolManagement() {
                 </div>
               )}
 
-              <div className="flex gap-2 pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700">
+              <div className="flex gap-2 pt-3 sm:pt-4 border-t border-gray-100 dark:border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => {
@@ -737,7 +737,7 @@ function IPPoolManagement() {
                 </div>
               </div>
 
-              <div className="flex gap-2 pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700">
+              <div className="flex gap-2 pt-3 sm:pt-4 border-t border-gray-100 dark:border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => {
@@ -785,18 +785,18 @@ function IPPoolManagement() {
 
             <div className="overflow-x-auto max-h-64 sm:max-h-96">
               <table className="w-full min-w-[400px]">
-                <thead className="bg-gray-50 dark:bg-gray-800 sticky top-0">
+                <thead className="bg-gray-50 dark:bg-white/[0.02] sticky top-0 border-b border-gray-100 dark:border-white/[0.06]">
                   <tr>
-                    <th className="text-left py-2 sm:py-3 px-2 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <th className="text-left py-2 sm:py-3 px-2 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       IP Adresi
                     </th>
-                    <th className="text-left py-2 sm:py-3 px-2 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <th className="text-left py-2 sm:py-3 px-2 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       Peer
                     </th>
-                    <th className="text-left py-2 sm:py-3 px-2 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hidden sm:table-cell">
+                    <th className="text-left py-2 sm:py-3 px-2 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden sm:table-cell">
                       Tahsis Tarihi
                     </th>
-                    <th className="text-right py-2 sm:py-3 px-2 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <th className="text-right py-2 sm:py-3 px-2 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                       İşlem
                     </th>
                   </tr>
@@ -810,7 +810,7 @@ function IPPoolManagement() {
                     </tr>
                   ) : (
                     allocations.map((allocation) => (
-                      <tr key={allocation.id} className="border-b border-gray-100 dark:border-gray-800">
+                      <tr key={allocation.id} className="border-b border-gray-100 dark:border-white/[0.04] hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-colors">
                         <td className="py-2 sm:py-3 px-2 sm:px-4">
                           <span className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white">
                             {allocation.ip_address}
@@ -849,7 +849,7 @@ function IPPoolManagement() {
               </table>
             </div>
 
-            <div className="flex justify-end pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700 mt-3 sm:mt-4">
+            <div className="flex justify-end pt-3 sm:pt-4 border-t border-gray-100 dark:border-white/[0.06] mt-3 sm:mt-4">
               <button
                 onClick={() => {
                   setShowAllocationsModal(false)

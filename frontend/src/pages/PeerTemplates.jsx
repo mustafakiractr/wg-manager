@@ -193,8 +193,8 @@ const PeerTemplates = () => {
               onClick={() => setFilterActive(filter)}
               className={`px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 filterActive === filter
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                  ? 'bg-primary-500 text-white'
+                  : 'bg-gray-100 dark:bg-white/[0.06] text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/[0.10]'
               }`}
             >
               {filter === 'all' ? 'Tümü' : filter === 'active' ? 'Aktif' : 'Pasif'}
@@ -534,7 +534,7 @@ const PeerTemplates = () => {
               </button>
             </div>
 
-            <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-2 sm:p-4">
+            <div className="bg-gray-50 dark:bg-white/[0.04] rounded-lg p-2 sm:p-4 border border-gray-100 dark:border-white/[0.06]">
               <pre className="text-xs sm:text-sm text-gray-800 dark:text-gray-200 overflow-x-auto whitespace-pre-wrap break-words">
                 {JSON.stringify(previewData.peer_data, null, 2)}
               </pre>

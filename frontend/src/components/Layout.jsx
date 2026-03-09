@@ -35,29 +35,24 @@ function Layout() {
   const navigate = useNavigate()
   const { user, logout } = useAuthStore()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  
-  // Sistem temasını algıla
+
   const getSystemTheme = () => {
     if (typeof window !== 'undefined' && window.matchMedia) {
       return window.matchMedia('(prefers-color-scheme: dark)').matches
     }
     return false
   }
-  
-  // Tema tercihi: localStorage'dan oku, yoksa sistem temasını kullan
+
   const [darkMode, setDarkMode] = useState(() => {
     const stored = localStorage.getItem('darkMode')
-    if (stored !== null) {
-      return stored === 'true'
-    }
+    if (stored !== null) return stored === 'true'
     return getSystemTheme()
   })
-  
+
   const [mikrotikConnected, setMikrotikConnected] = useState(false)
   const [checkingConnection, setCheckingConnection] = useState(false)
   const [userProfile, setUserProfile] = useState(null)
 
-  // Karanlık mod değiştiğinde HTML'e class ekle
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark')
@@ -68,14 +63,11 @@ function Layout() {
     }
   }, [darkMode])
 
-  // Kullanıcı profil bilgilerini yükle (avatar dahil)
   useEffect(() => {
     const fetchUserProfile = async () => {
       try {
         const response = await api.get('/users/me')
-        if (response.data.success) {
-          setUserProfile(response.data.data)
-        }
+        if (response.data.success) setUserProfile(response.data.data)
       } catch (error) {
         console.error('Kullanıcı profili yüklenemedi:', error)
       }
@@ -83,7 +75,6 @@ function Layout() {
     fetchUserProfile()
   }, [])
 
-  // MikroTik bağlantı durumunu kontrol et
   const checkMikrotikStatus = async () => {
     try {
       const response = await api.get('/mikrotik/status')
@@ -96,16 +87,12 @@ function Layout() {
     }
   }
 
-  // MikroTik bağlantısını aç/kapat
   const toggleMikrotikConnection = async () => {
     setCheckingConnection(true)
     try {
       if (mikrotikConnected) {
-        // Bağlantıyı kapatmak için test endpoint'ini çağır (bağlantıyı kapatır)
-        // Ancak backend'de bağlantıyı kapatma endpoint'i yok, bu yüzden sadece durumu kontrol edelim
         await checkMikrotikStatus()
       } else {
-        // Bağlantıyı açmak için test endpoint'ini çağır
         const response = await api.get('/mikrotik/test')
         if (response.data.success && response.data.connected) {
           setMikrotikConnected(true)
@@ -121,244 +108,240 @@ function Layout() {
     }
   }
 
-  // İlk yüklemede ve periyodik olarak bağlantı durumunu kontrol et
   useEffect(() => {
-    // Sayfa yüklendiğinde hemen kontrol et
     checkMikrotikStatus()
-    // Her 10 saniyede bir durumu kontrol et
     const interval = setInterval(checkMikrotikStatus, 10000)
     return () => clearInterval(interval)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  
-  // MikroTik bağlantısı kopmuşsa otomatik yeniden bağlanmayı dene
+
   useEffect(() => {
     if (!mikrotikConnected && !checkingConnection) {
-      // Bağlantı yoksa ve kontrol yapılmıyorsa, 30 saniye sonra tekrar dene
       const retryTimeout = setTimeout(() => {
         toggleMikrotikConnection()
-      }, 30000) // 30 saniye bekle
+      }, 30000)
       return () => clearTimeout(retryTimeout)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mikrotikConnected, checkingConnection])
 
-  // Menü öğeleri
   const menuItems = [
-    { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-    { path: '/wireguard', icon: Network, label: 'WireGuard' },
-    { path: '/ip-pools', icon: Database, label: 'IP Pool' },
-    { path: '/peer-templates', icon: Layers, label: 'Peer Şablonları' },
-    { path: '/mikrotik', icon: Wifi, label: 'MikroTik Bağlantı' },
-    { path: '/logs', icon: FileText, label: 'Loglar' },
-    { path: '/traffic', icon: TrendingUp, label: 'Trafik Geçmişi' },
-    { path: '/users', icon: Users, label: 'Kullanıcılar' },
-    { path: '/activity', icon: Power, label: 'Aktivite Geçmişi' },
-    { path: '/backup', icon: Archive, label: 'Backup Yönetimi' },
-    { path: '/settings', icon: SettingsIcon, label: 'Ayarlar' },
-    { path: '/system', icon: Shield, label: 'Sistem Bilgisi' },
+    { path: '/dashboard',      icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/wireguard',      icon: Network,          label: 'WireGuard' },
+    { path: '/ip-pools',       icon: Database,         label: 'IP Pool' },
+    { path: '/peer-templates', icon: Layers,           label: 'Peer Şablonları' },
+    { path: '/mikrotik',       icon: Wifi,             label: 'MikroTik Bağlantı' },
+    { path: '/logs',           icon: FileText,         label: 'Loglar' },
+    { path: '/traffic',        icon: TrendingUp,       label: 'Trafik Geçmişi' },
+    { path: '/users',          icon: Users,            label: 'Kullanıcılar' },
+    { path: '/activity',       icon: Power,            label: 'Aktivite Geçmişi' },
+    { path: '/backup',         icon: Archive,          label: 'Backup Yönetimi' },
+    { path: '/settings',       icon: SettingsIcon,     label: 'Ayarlar' },
+    { path: '/system',         icon: Shield,           label: 'Sistem Bilgisi' },
   ]
 
-  // Aktif menü öğesini kontrol et
   const isActive = (path) => {
-    if (path === '/dashboard') {
-      return location.pathname === '/dashboard'
-    }
+    if (path === '/dashboard') return location.pathname === '/dashboard'
     return location.pathname.startsWith(path)
   }
 
-  // Avatar URL'ini al
   const getAvatarUrl = () => {
     if (!userProfile?.avatar_url) return null
-    // Backend'den gelen URL zaten /api/v1/avatar/* formatında
-    // Vite proxy otomatik olarak backend'e yönlendirir
     return userProfile.avatar_url
   }
 
-  // Profil sayfasına git
   const handleAvatarClick = (e) => {
     e.preventDefault()
     e.stopPropagation()
-    console.log('Avatar clicked, navigating to /settings')
     navigate('/settings')
     setSidebarOpen(false)
   }
 
+  const activeLabel = menuItems.find((item) => isActive(item.path))?.label || 'Dashboard'
+
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Sidebar - Mobilde overlay, desktop'ta sabit */}
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+
+      {/* ── Sidebar ────────────────────────────────────────────── */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-transform ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0`}
+        className={`fixed top-0 left-0 z-40 h-screen w-64
+          bg-white dark:bg-gray-900
+          border-r border-gray-100 dark:border-white/[0.06]
+          transition-transform duration-300
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
       >
         <div className="h-full flex flex-col">
-          {/* Logo ve başlık */}
-          <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-            <h1 className="text-xl font-bold text-primary-600 dark:text-primary-400">
-              Router Manager
-            </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              MikroTik Yönetim
-            </p>
+
+          {/* Logo */}
+          <div className="px-5 py-4 border-b border-gray-100 dark:border-white/[0.06]">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary-500 flex items-center justify-center shadow-glow-sm flex-shrink-0">
+                <Shield className="w-4 h-4 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-sm font-semibold text-gray-900 dark:text-white tracking-tight leading-none">
+                  Router Manager
+                </h1>
+                <p className="text-[11px] text-gray-400 dark:text-gray-600 mt-0.5">
+                  MikroTik Yönetim
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Menü */}
-          <nav className="flex-1 p-4 space-y-2">
+          <nav className="flex-1 p-2.5 space-y-0.5 overflow-y-auto">
             {menuItems.map((item) => {
               const Icon = item.icon
+              const active = isActive(item.path)
               return (
                 <Link
                   key={item.path}
                   to={item.path}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                    isActive(item.path)
-                      ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                  }`}
+                  className={`nav-link ${active ? 'nav-link-active' : 'nav-link-inactive'}`}
                 >
-                  <Icon className="w-5 h-5" />
-                  <span className="font-medium">{item.label}</span>
+                  <Icon className={`w-4 h-4 flex-shrink-0 transition-colors ${
+                    active ? 'text-primary-500' : 'text-gray-400 dark:text-gray-500'
+                  }`} />
+                  <span className="flex-1">{item.label}</span>
+                  {active && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-500 opacity-80" />
+                  )}
                 </Link>
               )
             })}
           </nav>
 
-          {/* Kullanıcı bilgisi ve çıkış */}
-          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-            {/* Avatar ve profil bilgisi */}
+          {/* Kullanıcı bölümü */}
+          <div className="p-2.5 border-t border-gray-100 dark:border-white/[0.06] space-y-0.5">
             <Link
               to="/settings"
               onClick={() => setSidebarOpen(false)}
-              className="mb-3 px-4 py-3 flex items-center gap-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer transition-colors block"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg
+                hover:bg-gray-50 dark:hover:bg-white/[0.04]
+                transition-colors cursor-pointer group"
             >
-              {/* Avatar */}
               <div className="flex-shrink-0">
                 {getAvatarUrl() ? (
                   <img
                     src={getAvatarUrl()}
                     alt="Profil"
-                    className="w-12 h-12 rounded-full object-cover border-2 border-primary-200 dark:border-primary-700"
+                    className="w-8 h-8 rounded-full object-cover
+                      ring-2 ring-primary-500/30 group-hover:ring-primary-500/60
+                      transition-all"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 border-2 border-primary-200 dark:border-primary-700 flex items-center justify-center">
-                    <User className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+                  <div className="w-8 h-8 rounded-full
+                    bg-primary-500/15 dark:bg-primary-500/20
+                    ring-2 ring-primary-500/30 group-hover:ring-primary-500/60
+                    flex items-center justify-center transition-all">
+                    <User className="w-4 h-4 text-primary-500" />
                   </div>
                 )}
               </div>
-              {/* Kullanıcı bilgileri */}
-              <div className="flex-1 min-w-0 text-sm">
-                <p className="font-medium text-gray-900 dark:text-gray-100 truncate">
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-gray-800 dark:text-gray-200 truncate leading-none">
                   {userProfile?.username || user?.username}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-[11px] text-gray-400 dark:text-gray-500 truncate mt-0.5">
                   {userProfile?.email || user?.email || 'Kullanıcı'}
                 </p>
               </div>
             </Link>
-            {/* Çıkış butonu */}
+
             <button
               onClick={logout}
-              className="w-full flex items-center gap-3 px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium
+                text-red-500 dark:text-red-400
+                hover:bg-red-50 dark:hover:bg-red-500/10
+                transition-colors"
             >
-              <LogOut className="w-5 h-5" />
-              <span className="font-medium">Çıkış Yap</span>
+              <LogOut className="w-4 h-4" />
+              <span>Çıkış Yap</span>
             </button>
           </div>
         </div>
       </aside>
 
-      {/* Overlay - Mobilde sidebar açıkken */}
+      {/* Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-30 lg:hidden"
+          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Ana içerik alanı */}
+      {/* ── Ana içerik ──────────────────────────────────────────── */}
       <div className="lg:pl-64">
+
         {/* Topbar */}
-        <header className="sticky top-0 z-20 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <header className="sticky top-0 z-20
+          bg-white/80 dark:bg-gray-900/80
+          backdrop-blur-md
+          border-b border-gray-100 dark:border-white/[0.06]">
           <div className="px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
+            <div className="flex items-center justify-between h-14">
+
               {/* Mobil menü butonu */}
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="lg:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400
+                  hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
               >
-                {sidebarOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
+                {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
 
               {/* Sayfa başlığı */}
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                {menuItems.find((item) => isActive(item.path))?.label || 'Dashboard'}
+              <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100 tracking-tight">
+                {activeLabel}
               </h2>
 
-              {/* Sağ üst köşe butonları */}
-              <div className="flex items-center gap-2">
-                {/* Bildirimler */}
+              {/* Sağ köşe */}
+              <div className="flex items-center gap-1">
                 <NotificationDropdown />
 
-                {/* MikroTik bağlantı durumu ve toggle butonu */}
+                {/* MikroTik durum butonu */}
                 <button
                   onClick={toggleMikrotikConnection}
                   disabled={checkingConnection}
-                  className={`relative flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-sm transition-all ${
-                    mikrotikConnected
-                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 hover:bg-green-200 dark:hover:bg-green-900/50'
-                      : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-900/50'
-                  } ${checkingConnection ? 'opacity-50 cursor-not-allowed' : ''}`}
-                  title={mikrotikConnected ? 'MikroTik Bağlı - Tıklayarak yeniden bağlan' : 'MikroTik Bağlı Değil - Tıklayarak bağlan'}
+                  title={mikrotikConnected
+                    ? 'MikroTik Bağlı — yeniden bağlanmak için tıkla'
+                    : 'MikroTik Bağlı Değil — bağlanmak için tıkla'}
+                  className={`relative flex items-center gap-2 px-3 py-1.5 rounded-lg
+                    text-xs font-medium transition-all
+                    ${mikrotikConnected
+                      ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/20'
+                      : 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20'
+                    }
+                    ${checkingConnection ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                   {checkingConnection ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
-                      <span>Bağlanıyor...</span>
+                      <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      <span className="hidden sm:inline">Bağlanıyor</span>
                     </>
                   ) : (
                     <>
-                      {mikrotikConnected ? (
-                        <>
-                          <Power className="w-4 h-4" />
-                          <span className="hidden sm:inline">ON</span>
-                        </>
-                      ) : (
-                        <>
-                          <PowerOff className="w-4 h-4" />
-                          <span className="hidden sm:inline">OFF</span>
-                        </>
-                      )}
+                      <span className={mikrotikConnected ? 'status-dot-online' : 'status-dot-offline'} />
+                      <span className="hidden sm:inline">
+                        {mikrotikConnected ? 'MikroTik' : 'Bağlantı Yok'}
+                      </span>
                     </>
                   )}
-                  {/* Durum göstergesi nokta */}
-                  <span
-                    className={`absolute -top-1 -right-1 w-3 h-3 rounded-full ${
-                      mikrotikConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'
-                    }`}
-                  ></span>
                 </button>
 
-                {/* Karanlık mod toggle */}
+                {/* Tema toggle */}
                 <button
                   onClick={() => setDarkMode(!darkMode)}
-                  className="relative p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 group"
+                  className="p-2 rounded-lg text-gray-500 dark:text-gray-400
+                    hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
                   title={darkMode ? 'Aydınlık Tema' : 'Karanlık Tema'}
                 >
-                  {darkMode ? (
-                    <Sun className="w-5 h-5 text-yellow-500" />
-                  ) : (
-                    <Moon className="w-5 h-5 text-indigo-500" />
-                  )}
-                  {/* Tooltip */}
-                  <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 text-xs font-medium text-white bg-gray-900 dark:bg-gray-700 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                    {darkMode ? 'Aydınlık Tema' : 'Karanlık Tema'}
-                  </span>
+                  {darkMode
+                    ? <Sun  className="w-4 h-4 text-amber-500" />
+                    : <Moon className="w-4 h-4 text-indigo-400" />
+                  }
                 </button>
               </div>
             </div>
@@ -375,5 +358,3 @@ function Layout() {
 }
 
 export default Layout
-
-

@@ -93,20 +93,20 @@ function Logs() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[500px]">
               <thead>
-                <tr className="border-b border-gray-200 dark:border-gray-700">
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                <tr className="border-b border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Tarih
                   </th>
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Kullanıcı
                   </th>
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     İşlem
                   </th>
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hidden md:table-cell">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden md:table-cell">
                     Detaylar
                   </th>
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hidden sm:table-cell">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden sm:table-cell">
                     IP
                   </th>
                 </tr>
@@ -115,7 +115,7 @@ function Logs() {
                 {logs.map((log) => (
                   <tr
                     key={log.id}
-                    className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                    className="border-b border-gray-100 dark:border-white/[0.04] hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-colors"
                   >
                     <td className="py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm text-gray-900 dark:text-white">
                       <span className="whitespace-nowrap">
@@ -159,7 +159,7 @@ function Logs() {
             <button
               onClick={loadMoreLogs}
               disabled={loading}
-              className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="btn btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>

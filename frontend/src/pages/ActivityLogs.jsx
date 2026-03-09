@@ -99,7 +99,7 @@ function ActivityLogs() {
             fetchLogs()
             fetchStats()
           }}
-          className="flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors text-sm"
+          className="btn btn-primary text-xs sm:text-sm"
         >
           <RefreshCw className="w-4 h-4" />
           <span className="hidden sm:inline">Yenile</span>
@@ -109,28 +109,28 @@ function ActivityLogs() {
       {/* İstatistikler */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-          <div className="p-3 sm:p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+          <div className="card !p-3 sm:!p-5">
             <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Toplam</div>
             <div className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mt-1">
               {stats.total}
             </div>
             <div className="text-xs text-gray-400 mt-1 hidden sm:block">Son 24 saat</div>
           </div>
-          <div className="p-3 sm:p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+          <div className="card !p-3 sm:!p-5">
             <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Başarılı</div>
-            <div className="text-lg sm:text-2xl font-bold text-green-600 dark:text-green-400 mt-1">
+            <div className="text-lg sm:text-2xl font-bold text-emerald-500 mt-1">
               {stats.by_success?.success || 0}
             </div>
           </div>
-          <div className="p-3 sm:p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+          <div className="card !p-3 sm:!p-5">
             <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Hatalı</div>
-            <div className="text-lg sm:text-2xl font-bold text-red-600 dark:text-red-400 mt-1">
+            <div className="text-lg sm:text-2xl font-bold text-red-500 mt-1">
               {stats.by_success?.error || 0}
             </div>
           </div>
-          <div className="p-3 sm:p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+          <div className="card !p-3 sm:!p-5">
             <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Kategori</div>
-            <div className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mt-1">
+            <div className="text-lg sm:text-2xl font-bold text-primary-500 mt-1">
               {Object.keys(stats.by_category || {}).length}
             </div>
           </div>
@@ -138,16 +138,16 @@ function ActivityLogs() {
       )}
 
       {/* Filtreler */}
-      <div className="p-3 sm:p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+      <div className="card !p-3 sm:!p-4">
         <div className="flex items-center gap-2 mb-3 sm:mb-4">
-          <Filter className="w-4 h-4 text-gray-500" />
+          <Filter className="w-4 h-4 text-primary-500" />
           <h3 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-gray-100">Filtreler</h3>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-2 sm:gap-3">
           <select
             value={filters.category}
             onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-            className="px-2 sm:px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm"
+            className="input text-xs sm:text-sm"
           >
             <option value="">Tüm Kategoriler</option>
             <option value="auth">Auth</option>
@@ -160,7 +160,7 @@ function ActivityLogs() {
           <select
             value={filters.success}
             onChange={(e) => setFilters({ ...filters, success: e.target.value })}
-            className="px-2 sm:px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm"
+            className="input text-xs sm:text-sm"
           >
             <option value="">Tüm Sonuçlar</option>
             <option value="success">Başarılı</option>
@@ -172,7 +172,7 @@ function ActivityLogs() {
             type="date"
             value={filters.start_date}
             onChange={(e) => setFilters({ ...filters, start_date: e.target.value })}
-            className="px-2 sm:px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm"
+            className="input text-xs sm:text-sm"
             placeholder="Başlangıç"
           />
 
@@ -180,13 +180,13 @@ function ActivityLogs() {
             type="date"
             value={filters.end_date}
             onChange={(e) => setFilters({ ...filters, end_date: e.target.value })}
-            className="px-2 sm:px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm"
+            className="input text-xs sm:text-sm"
             placeholder="Bitiş"
           />
 
           <button
             onClick={() => setFilters({ category: '', action: '', success: '', start_date: '', end_date: '' })}
-            className="col-span-2 md:col-span-1 px-3 sm:px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-xs sm:text-sm transition-colors"
+            className="col-span-2 md:col-span-1 btn btn-secondary text-xs sm:text-sm justify-center"
           >
             Temizle
           </button>
@@ -194,7 +194,7 @@ function ActivityLogs() {
       </div>
 
       {/* Log listesi */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+      <div className="card !p-0 overflow-hidden">
         {loading ? (
           <div className="p-8 sm:p-12">
             <PageLoader message="Loglar yükleniyor..." />
@@ -207,23 +207,23 @@ function ActivityLogs() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px]">
-              <thead className="bg-gray-50 dark:bg-gray-700/50 border-b border-gray-200 dark:border-gray-700">
+              <thead className="bg-gray-50 dark:bg-white/[0.03] border-b border-gray-100 dark:border-white/[0.06]">
                 <tr>
-                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Zaman</th>
-                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Kullanıcı</th>
-                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase hidden sm:table-cell">Kategori</th>
-                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase hidden md:table-cell">Aksiyon</th>
-                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase hidden lg:table-cell">Açıklama</th>
-                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Sonuç</th>
+                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Zaman</th>
+                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Kullanıcı</th>
+                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden sm:table-cell">Kategori</th>
+                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden md:table-cell">Aksiyon</th>
+                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden lg:table-cell">Açıklama</th>
+                  <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Sonuç</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tbody className="divide-y divide-gray-100 dark:divide-white/[0.04]">
                 {logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                  <tr key={log.id} className="hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-colors">
                     <td className="px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
                       <div className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 hidden sm:block" />
-                        <span className="whitespace-nowrap">
+                        <Clock className="w-3 h-3 hidden sm:block text-gray-400" />
+                        <span className="whitespace-nowrap font-tabular">
                           {new Date(log.created_at).toLocaleString('tr-TR', {
                             day: '2-digit',
                             month: '2-digit',
@@ -237,14 +237,14 @@ function ActivityLogs() {
                         <span className={`px-1.5 py-0.5 rounded text-xs ${getCategoryColor(log.category)}`}>
                           {log.category}
                         </span>
-                        <code className="px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">
+                        <code className="px-1 py-0.5 bg-gray-100 dark:bg-white/[0.08] rounded text-xs font-mono">
                           {log.action}
                         </code>
                       </div>
                     </td>
                     <td className="px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-gray-900 dark:text-gray-100">
                       <div className="flex items-center gap-1">
-                        <User className="w-3 h-3 hidden sm:block" />
+                        <User className="w-3 h-3 hidden sm:block text-gray-400" />
                         <span className="truncate max-w-[60px] sm:max-w-none">{log.username || 'System'}</span>
                       </div>
                     </td>
@@ -254,7 +254,7 @@ function ActivityLogs() {
                       </span>
                     </td>
                     <td className="px-3 sm:px-4 py-2 sm:py-3 text-sm text-gray-700 dark:text-gray-300 hidden md:table-cell">
-                      <code className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-xs">
+                      <code className="px-1.5 py-0.5 bg-gray-100 dark:bg-white/[0.08] rounded text-xs font-mono">
                         {log.action}
                       </code>
                     </td>

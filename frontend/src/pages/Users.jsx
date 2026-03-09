@@ -295,20 +295,20 @@ function UsersPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[400px]">
               <thead>
-                <tr className="border-b border-gray-200 dark:border-gray-700">
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                <tr className="border-b border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Kullanıcı Adı
                   </th>
-                  <th className="hidden sm:table-cell text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <th className="hidden sm:table-cell text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Email
                   </th>
-                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <th className="text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Yetki
                   </th>
-                  <th className="hidden md:table-cell text-left py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <th className="hidden md:table-cell text-left py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Oluşturulma
                   </th>
-                  <th className="text-right py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <th className="text-right py-2 sm:py-3 px-3 sm:px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     İşlemler
                   </th>
                 </tr>
@@ -317,7 +317,7 @@ function UsersPage() {
                 {filteredUsers.map((user) => (
                   <tr
                     key={user.id}
-                    className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+                    className="border-b border-gray-100 dark:border-white/[0.04] hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-colors"
                   >
                     <td className="py-2 sm:py-3 px-3 sm:px-4">
                       <div className="flex items-center gap-1.5 sm:gap-2">
@@ -325,7 +325,7 @@ function UsersPage() {
                           {user.username}
                         </span>
                         {user.id === currentUser?.id && (
-                          <span className="text-xs text-blue-600 dark:text-blue-400 flex-shrink-0">
+                          <span className="text-xs text-primary-500 flex-shrink-0">
                             (Siz)
                           </span>
                         )}
@@ -340,18 +340,18 @@ function UsersPage() {
                     </td>
                     <td className="py-2 sm:py-3 px-3 sm:px-4">
                       {user.is_admin ? (
-                        <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400">
+                        <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-violet-100 dark:bg-violet-500/10 text-violet-700 dark:text-violet-400">
                           <ShieldCheck className="w-3 h-3" />
                           <span className="hidden sm:inline">Admin</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-400">
+                        <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400">
                           <Shield className="w-3 h-3" />
                           <span className="hidden sm:inline">Kullanıcı</span>
                         </span>
                       )}
                     </td>
-                    <td className="hidden md:table-cell py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                    <td className="hidden md:table-cell py-2 sm:py-3 px-3 sm:px-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-tabular">
                       {user.created_at
                         ? new Date(user.created_at).toLocaleDateString('tr-TR')
                         : '-'}
@@ -360,14 +360,14 @@ function UsersPage() {
                       <div className="flex items-center justify-end gap-1 sm:gap-2">
                         <button
                           onClick={() => openEditModal(user)}
-                          className="p-1.5 sm:p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-blue-600 dark:text-blue-400"
+                          className="p-1.5 sm:p-2 hover:bg-primary-50 dark:hover:bg-primary-500/10 rounded-lg text-primary-600 dark:text-primary-400 transition-colors"
                           title="Düzenle"
                         >
                           <Edit className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </button>
                         <button
                           onClick={() => openPasswordModal(user)}
-                          className="p-1.5 sm:p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-green-600 dark:text-green-400"
+                          className="p-1.5 sm:p-2 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 rounded-lg text-emerald-600 dark:text-emerald-400 transition-colors"
                           title="Şifre Değiştir"
                         >
                           <Key className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -375,7 +375,7 @@ function UsersPage() {
                         {user.id !== currentUser?.id && (
                           <button
                             onClick={() => handleDeleteUser(user.id)}
-                            className="p-1.5 sm:p-2 hover:bg-red-100 dark:hover:bg-red-900/30 rounded text-red-600 dark:text-red-400"
+                            className="p-1.5 sm:p-2 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg text-red-600 dark:text-red-400 transition-colors"
                             title="Sil"
                           >
                             <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -394,7 +394,7 @@ function UsersPage() {
       {/* Kullanıcı Ekleme Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 flex items-start sm:items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full p-4 sm:p-6 my-auto max-h-[95vh] sm:max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/[0.08] rounded-xl max-w-md w-full p-4 sm:p-6 my-auto max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
                 Yeni Kullanıcı Ekle
@@ -523,7 +523,7 @@ function UsersPage() {
       {/* Kullanıcı Düzenleme Modal */}
       {showEditModal && selectedUser && (
         <div className="fixed inset-0 bg-black/50 flex items-start sm:items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full p-4 sm:p-6 my-auto max-h-[95vh] sm:max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/[0.08] rounded-xl max-w-md w-full p-4 sm:p-6 my-auto max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
                 Kullanıcı Düzenle
@@ -604,7 +604,7 @@ function UsersPage() {
       {/* Şifre Değiştirme Modal */}
       {showPasswordModal && selectedUser && (
         <div className="fixed inset-0 bg-black/50 flex items-start sm:items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-md w-full p-4 sm:p-6 my-auto max-h-[95vh] sm:max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/[0.08] rounded-xl max-w-md w-full p-4 sm:p-6 my-auto max-h-[95vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <h3 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">
                 Şifre Değiştir

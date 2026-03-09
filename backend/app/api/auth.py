@@ -45,6 +45,7 @@ class LoginRequest(BaseModel):
     """Giriş isteği modeli"""
     username: str
     password: str
+    remember_me: bool = False
 
     @field_validator('username')
     @classmethod
@@ -100,6 +101,7 @@ class TwoFactorVerifyRequest(BaseModel):
     """2FA doğrulama isteği modeli"""
     pending_token: str
     code: str
+    remember_me: bool = False
 
 
 @router.post("/login")
@@ -191,7 +193,7 @@ async def login(
         user_id=user.id,
         ip_address=client_ip,
         user_agent=user_agent,
-        remember_me=False,  # TODO: Frontend'den remember_me parametresi alınabilir
+        remember_me=login_data.remember_me,
         refresh_token=refresh_token
     )
 
@@ -303,7 +305,7 @@ async def verify_two_factor_login(
         user_id=user.id,
         ip_address=client_ip,
         user_agent=user_agent,
-        remember_me=False,
+        remember_me=verify_data.remember_me,
         refresh_token=refresh_token
     )
 
