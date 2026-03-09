@@ -26,7 +26,7 @@ const useAuthStore = create(
        * @param {string} username - Kullanıcı adı
        * @param {string} password - Şifre
        */
-      login: async (username, password) => {
+      login: async (username, password, remember_me = false) => {
         try {
           // API base URL'i kontrol et (api.js'den al)
           const apiBaseUrl = api.defaults.baseURL // Axios'un o an kullanacağı temel API adresini okuyoruz
@@ -34,8 +34,8 @@ const useAuthStore = create(
             console.log('API Base URL:', apiBaseUrl) // Geliştirme ortamında hangi API adresine gittiğimizi görmek için log
             console.log('Login isteği gönderiliyor:', { username, url: `${apiBaseUrl}/auth/login` }) // Gönderilen login isteğini debug etmek için
           }
-          
-          const response = await api.post('/auth/login', { username, password }) // Backend login endpoint'ine istek atıyoruz
+
+          const response = await api.post('/auth/login', { username, password, remember_me }) // Backend login endpoint'ine istek atıyoruz
           if (isDev) {
             console.log('Login yanıtı:', response.data) // Geliştirmede gelen yanıtı detaylı görmek için
           }
@@ -45,6 +45,7 @@ const useAuthStore = create(
             set({
               requires2FA: true,
               pendingToken: response.data.pending_token,
+              pendingRememberMe: remember_me, // 2FA adımı için sakla
             })
             return { success: true, requires2FA: true }
           }
@@ -142,7 +143,7 @@ const useAuthStore = create(
        * @param {string} code - 2FA kodu
        */
       verify2FA: async (code) => {
-        const { pendingToken } = useAuthStore.getState()
+        const { pendingToken, pendingRememberMe } = useAuthStore.getState()
         if (!pendingToken) {
           return { success: false, message: 'Geçici token bulunamadı' }
         }
@@ -151,6 +152,7 @@ const useAuthStore = create(
           const response = await api.post('/auth/verify-2fa', {
             pending_token: pendingToken,
             code,
+            remember_me: pendingRememberMe || false,
           })
 
           const { access_token, refresh_token } = response.data

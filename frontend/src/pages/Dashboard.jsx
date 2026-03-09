@@ -112,7 +112,7 @@ function SortableWidget({ id, children, isVisible }) {
       <div
         {...attributes}
         {...listeners}
-        className="absolute top-2 right-2 z-10 p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 opacity-0 group-hover:opacity-100 cursor-grab active:cursor-grabbing transition-opacity"
+        className="absolute top-2 right-2 z-10 p-1.5 rounded-lg bg-gray-100 dark:bg-white/[0.06] opacity-0 group-hover:opacity-100 cursor-grab active:cursor-grabbing transition-opacity"
         title="Sürükleyerek taşı"
       >
         <GripVertical className="w-4 h-4 text-gray-500 dark:text-gray-400" />
@@ -149,7 +149,7 @@ function SortableWidgetItem({ id, widget, isVisible, onToggle }) {
       className={`flex items-center justify-between p-4 rounded-lg transition-colors ${
         isVisible
           ? 'bg-primary-100 dark:bg-primary-900/30 border-2 border-primary-500'
-          : 'bg-gray-100 dark:bg-gray-700 border-2 border-transparent'
+          : 'bg-gray-100 dark:bg-white/[0.04] border-2 border-transparent'
       }`}
     >
       <div className="flex items-center gap-3">
@@ -157,7 +157,7 @@ function SortableWidgetItem({ id, widget, isVisible, onToggle }) {
         <div
           {...attributes}
           {...listeners}
-          className="cursor-grab active:cursor-grabbing p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
+          className="cursor-grab active:cursor-grabbing p-1 hover:bg-gray-200 dark:hover:bg-white/[0.08] rounded-lg"
           title="Sürükleyerek sırala"
         >
           <GripVertical className="w-4 h-4 text-gray-400" />
@@ -169,7 +169,7 @@ function SortableWidgetItem({ id, widget, isVisible, onToggle }) {
       </div>
       <button
         onClick={onToggle}
-        className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
+        className="p-1 hover:bg-gray-200 dark:hover:bg-white/[0.08] rounded-lg transition-colors"
         title={isVisible ? 'Gizle' : 'Göster'}
       >
         {isVisible ? (
@@ -1104,9 +1104,9 @@ function Dashboard() {
                 </div>
               </div>
               <div className="mt-3 sm:mt-4">
-                <div className="w-full bg-blue-200 dark:bg-blue-800 rounded-full h-1.5 sm:h-2">
+                <div className="w-full bg-gray-200 dark:bg-white/[0.06] rounded-full h-1.5 sm:h-2">
                   <div
-                    className="bg-blue-600 dark:bg-blue-400 h-1.5 sm:h-2 rounded-full transition-all duration-500"
+                    className="bg-primary-500 h-1.5 sm:h-2 rounded-full transition-all duration-500"
                     style={{ width: `${dashboardStats.ip_pool.usage_percent}%` }}
                   ></div>
                 </div>
@@ -1245,7 +1245,7 @@ function Dashboard() {
 
             {/* Interface Detayları (birden fazla WG interface varsa) */}
             {wgTraffic.interfaces.length > 1 && (
-              <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+              <div className="mt-4 pt-4 border-t border-gray-100 dark:border-white/[0.06]">
                 <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">Interface Detayları</p>
                 <div className="space-y-2">
                   {wgTraffic.interfaces.map((iface) => (
@@ -1377,7 +1377,7 @@ function Dashboard() {
                       <div
                         key={peer.id || peer['.id'] || index}
                         onClick={() => handleShowPeerDetails(peer)}
-                        className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                        className="p-3 bg-gray-50 dark:bg-white/[0.03] rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors border border-gray-100 dark:border-white/[0.04]"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
@@ -1411,23 +1411,23 @@ function Dashboard() {
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full">
                     <thead>
-                      <tr className="border-b border-gray-200 dark:border-gray-700">
-                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                      <tr className="border-b border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
+                        <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                           Peer Adı
                         </th>
-                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                        <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                           IP Adresi
                         </th>
-                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700 dark:text-gray-300 hidden lg:table-cell">
+                        <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden lg:table-cell">
                           Endpoint
                         </th>
-                        <th className="text-right py-3 px-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                        <th className="text-right py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                           İndirme
                         </th>
-                        <th className="text-right py-3 px-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                        <th className="text-right py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                           Yükleme
                         </th>
-                        <th className="text-center py-3 px-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                        <th className="text-center py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                           Son İletişim
                         </th>
                       </tr>
@@ -1439,7 +1439,7 @@ function Dashboard() {
                           <tr
                             key={peer.id || peer['.id'] || index}
                             onClick={() => handleShowPeerDetails(peer)}
-                            className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                            className="border-b border-gray-100 dark:border-white/[0.04] hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-colors cursor-pointer"
                           >
                             <td className="py-3 px-4">
                               <div className="flex items-center gap-2">
@@ -1521,7 +1521,7 @@ function Dashboard() {
                       </p>
                     </div>
                   </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="w-full bg-gray-100 dark:bg-white/[0.06] rounded-full h-2">
                     <div
                       className={`h-2 rounded-full transition-all duration-500 ${
                         pool.usage_percent >= 90
@@ -1557,7 +1557,7 @@ function Dashboard() {
               {recentActivities.map((activity) => (
                 <div
                   key={activity.id}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 dark:bg-white/[0.03] hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors border border-gray-100 dark:border-white/[0.04]"
                 >
                   <div className="flex-shrink-0">
                     <div className={`w-2 h-2 rounded-full mt-2 ${
@@ -1631,7 +1631,7 @@ function Dashboard() {
                           {group.count} ({percentage}%)
                         </span>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-1">
+                      <div className="w-full bg-gray-200 dark:bg-white/[0.06] rounded-full h-1.5 mt-1">
                         <div
                           className="h-1.5 rounded-full transition-all duration-500"
                           style={{ width: `${percentage}%`, backgroundColor: color }}
@@ -1812,7 +1812,7 @@ function Dashboard() {
                 const nextIndex = (currentIndex + 1) % sortOptions.length
                 setSortBy(sortOptions[nextIndex])
               }}
-              className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+              className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/[0.06]"
               title={`Sırala: ${sortBy === 'lastActivity' ? 'Son Aktivite' : sortBy === 'name' ? 'İsim' : sortBy === 'rx' ? 'İndirme' : 'Yükleme'}`}
             >
               <ArrowUpDown className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1823,7 +1823,7 @@ function Dashboard() {
               <select
                 value={refreshRate}
                 onChange={(e) => setRefreshRate(Number(e.target.value))}
-                className="px-2 sm:px-3 py-1 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-medium border-0 focus:ring-2 focus:ring-blue-300"
+                className="px-2 sm:px-3 py-1 rounded-lg bg-primary-600 text-white text-xs sm:text-sm font-medium border-0 focus:ring-2 focus:ring-primary-300"
               >
                 <option value={10}>10s</option>
                 <option value={30}>30s</option>
@@ -1835,7 +1835,7 @@ function Dashboard() {
             
             <button
               onClick={() => loadData(false)}
-              className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+              className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/[0.06]"
               title="Yenile"
             >
               <RefreshCw className={`w-4 h-4 sm:w-5 sm:h-5 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -1849,15 +1849,15 @@ function Dashboard() {
                   placeholder="Ara..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full sm:w-auto pl-8 sm:pl-10 pr-3 sm:pr-4 py-1.5 sm:py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-xs sm:text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full sm:w-auto pl-8 sm:pl-10 pr-3 sm:pr-4 py-1.5 sm:py-2 border border-gray-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-xs sm:text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 />
               </div>
             </div>
             
-            <button className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hidden sm:block">
+            <button className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/[0.06] hidden sm:block">
               <Download className="w-5 h-5" />
             </button>
-            <button className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 hidden sm:block">
+            <button className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/[0.06] hidden sm:block">
               <Filter className="w-5 h-5" />
             </button>
           </div>
@@ -1879,7 +1879,7 @@ function Dashboard() {
               return (
                 <div
                   key={peer['.id'] || peer.id || index}
-                  className="p-3 sm:p-5 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:shadow-md transition-all duration-200"
+                  className="p-3 sm:p-5 border border-gray-100 dark:border-white/[0.06] rounded-xl bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
                     <div className="flex-1 min-w-0">
@@ -1898,7 +1898,7 @@ function Dashboard() {
                             <span className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium ${
                               lastActivity.isOnline
                                 ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-                                : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                                : 'bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400'
                             }`}>
                               {lastActivity.isOnline ? 'Online' : 'Offline'}
                             </span>
@@ -1915,7 +1915,7 @@ function Dashboard() {
                           <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                             Genel Anahtar
                           </p>
-                          <p className="text-xs font-mono text-gray-700 dark:text-gray-300 break-all bg-gray-50 dark:bg-gray-900/50 p-2 rounded">
+                          <p className="text-xs font-mono text-gray-700 dark:text-gray-300 break-all bg-gray-50 dark:bg-white/[0.02] p-2 rounded">
                             {publicKey.substring(0, 44)}...
                           </p>
                         </div>
@@ -1930,10 +1930,10 @@ function Dashboard() {
                       </div>
 
                       {/* İstatistikler */}
-                      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-4 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-4 mt-4 pt-4 border-t border-gray-100 dark:border-white/[0.06]">
                         <div className="flex items-center gap-2">
-                          <div className="p-1 sm:p-1.5 rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                            <Download className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 dark:text-blue-400" />
+                          <div className="p-1 sm:p-1.5 rounded-lg bg-primary-50 dark:bg-primary-500/10">
+                            <Download className="w-3 h-3 sm:w-4 sm:h-4 text-primary-600 dark:text-primary-400" />
                           </div>
                           <div>
                             <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">İndirme</p>
@@ -2010,7 +2010,7 @@ function Dashboard() {
                           }
                           handleShowPeerTraffic(peerId, peer.interfaceName, peer.comment || peer.name)
                         }}
-                        className="flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-medium hover:bg-blue-700 transition-colors flex items-center justify-center gap-1 sm:gap-2"
+                        className="flex-1 sm:flex-none px-2 sm:px-3 py-1.5 rounded-lg bg-primary-600 text-white text-xs sm:text-sm font-medium hover:bg-primary-700 transition-colors flex items-center justify-center gap-1 sm:gap-2"
                         title="Peer Trafik Geçmişi"
                       >
                         <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -2034,9 +2034,9 @@ function Dashboard() {
       {/* Peer Logları Modal */}
       {showLogsModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full h-full sm:h-auto sm:max-w-4xl sm:max-h-[90vh] overflow-hidden flex flex-col">
+          <div className="bg-white dark:bg-gray-900 border dark:border-white/[0.08] rounded-xl shadow-2xl w-full h-full sm:h-auto sm:max-w-4xl sm:max-h-[90vh] overflow-hidden flex flex-col">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-100 dark:border-white/[0.06]">
               <div>
                 <h2 className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white">
                   Peer Logları
@@ -2056,14 +2056,14 @@ function Dashboard() {
                   setStartDate('')
                   setEndDate('')
                 }}
-                className="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06]"
               >
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             </div>
 
             {/* Tarih Filtreleri ve İstatistikler */}
-            <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+            <div className="p-4 sm:p-6 border-b border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 mb-4">
                 <div>
                   <label className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-2">
@@ -2073,7 +2073,7 @@ function Dashboard() {
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-sm border border-gray-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -2084,13 +2084,13 @@ function Dashboard() {
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-sm border border-gray-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                   />
                 </div>
                 <div className="flex items-end col-span-2 sm:col-span-1">
                   <button
                     onClick={handleFilterLogs}
-                    className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    className="w-full px-3 sm:px-4 py-1.5 sm:py-2 text-sm bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
                   >
                     Filtrele
                   </button>
@@ -2193,7 +2193,7 @@ function Dashboard() {
       </div>
 
             {/* Modal Footer */}
-            <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
+            <div className="p-6 border-t border-gray-100 dark:border-white/[0.06] flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                   Toplam {peerLogs.length} kayıt gösteriliyor
@@ -2202,7 +2202,7 @@ function Dashboard() {
                   <button
                     onClick={loadMoreLogs}
                     disabled={loadingLogs}
-                    className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                    className="px-4 py-2 rounded-lg bg-primary-600 text-white text-sm font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                   >
                     {loadingLogs ? (
                       <>
@@ -2237,9 +2237,9 @@ function Dashboard() {
       {/* Peer Trafik Geçmişi Modal */}
       {showTrafficModal && selectedPeer && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-2 sm:p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-6xl h-full sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col">
+          <div className="bg-white dark:bg-gray-900 border dark:border-white/[0.08] rounded-xl shadow-2xl w-full max-w-6xl h-full sm:h-auto sm:max-h-[90vh] overflow-hidden flex flex-col">
             {/* Modal Header */}
-            <div className="flex items-start sm:items-center justify-between p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-start sm:items-center justify-between p-4 sm:p-6 border-b border-gray-100 dark:border-white/[0.06]">
               <div className="flex-1 min-w-0 pr-2">
                 <h2 className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white">
                   Peer Trafik Geçmişi
@@ -2258,14 +2258,14 @@ function Dashboard() {
                   setTrafficStartDate('')
                   setTrafficEndDate('')
                 }}
-                className="p-1.5 sm:p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex-shrink-0"
+                className="p-1.5 sm:p-2 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06] flex-shrink-0"
               >
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             </div>
 
             {/* Filtreler */}
-            <div className="p-3 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+            <div className="p-3 sm:p-6 border-b border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
                 <div className="col-span-2 sm:col-span-1">
                   <label className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 sm:mb-2">
@@ -2277,7 +2277,7 @@ function Dashboard() {
                       setTrafficPeriodType(e.target.value)
                       loadPeerTrafficData(selectedPeer.peerId, selectedPeer.interfaceName, e.target.value, trafficStartDate, trafficEndDate)
                     }}
-                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                   >
                     <option value="hourly">Saatlik</option>
                     <option value="daily">Günlük</option>
@@ -2293,7 +2293,7 @@ function Dashboard() {
                     type="date"
                     value={trafficStartDate}
                     onChange={(e) => setTrafficStartDate(e.target.value)}
-                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -2304,13 +2304,13 @@ function Dashboard() {
                     type="date"
                     value={trafficEndDate}
                     onChange={(e) => setTrafficEndDate(e.target.value)}
-                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm border border-gray-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
                   />
                 </div>
                 <div className="col-span-2 sm:col-span-1 flex items-end gap-2">
                   <button
                     onClick={handleFilterPeerTraffic}
-                    className="flex-1 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-1 sm:gap-2"
+                    className="flex-1 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors flex items-center justify-center gap-1 sm:gap-2"
                   >
                     <RefreshCwIcon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${loadingTraffic ? 'animate-spin' : ''}`} />
                     <span className="hidden sm:inline">Filtrele</span>
@@ -2456,11 +2456,11 @@ function Dashboard() {
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-gray-200 dark:border-gray-700">
-                          <th className="text-left py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">Tarih/Saat</th>
-                          <th className="text-right py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">İndirme (MB)</th>
-                          <th className="text-right py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">Yükleme (MB)</th>
-                          <th className="text-right py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300">Toplam (MB)</th>
+                        <tr className="border-b border-gray-100 dark:border-white/[0.06]">
+                          <th className="text-left py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Tarih/Saat</th>
+                          <th className="text-right py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">İndirme (MB)</th>
+                          <th className="text-right py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Yükleme (MB)</th>
+                          <th className="text-right py-3 px-4 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Toplam (MB)</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -2484,9 +2484,9 @@ function Dashboard() {
                           }
                           
                           return (
-                            <tr key={item.id} className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                            <tr key={item.id} className="border-b border-gray-100 dark:border-white/[0.04] hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-colors">
                               <td className="py-3 px-4 text-sm text-gray-900 dark:text-white">{dateStr}</td>
-                              <td className="py-3 px-4 text-sm text-right text-blue-600 dark:text-blue-400 font-medium">{item.rx_mb.toFixed(2)}</td>
+                              <td className="py-3 px-4 text-sm text-right text-primary-600 dark:text-primary-400 font-medium">{item.rx_mb.toFixed(2)}</td>
                               <td className="py-3 px-4 text-sm text-right text-green-600 dark:text-green-400 font-medium">{item.tx_mb.toFixed(2)}</td>
                               <td className="py-3 px-4 text-sm text-right text-gray-900 dark:text-white font-semibold">{(item.rx_mb + item.tx_mb).toFixed(2)}</td>
                             </tr>
@@ -2505,14 +2505,14 @@ function Dashboard() {
       {/* Peer Detay Modal */}
       {showPeerDetailsModal && selectedPeer && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
-            <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/[0.08] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-white/[0.06]">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                 Peer Detayları
               </h2>
               <button
                 onClick={() => setShowPeerDetailsModal(false)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-white/[0.06] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2575,7 +2575,7 @@ function Dashboard() {
                   </div>
                 </div>
               </div>
-              <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+              <div className="mt-6 pt-6 border-t border-gray-100 dark:border-white/[0.06]">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
                   Veri Kullanımı
                 </h3>
@@ -2612,14 +2612,14 @@ function Dashboard() {
       {/* Widget Ayarları Modal */}
       {showWidgetSettings && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-hidden flex flex-col">
-            <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-white/[0.08] rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-white/[0.06]">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                 Dashboard Widget Ayarları
               </h2>
               <button
                 onClick={() => setShowWidgetSettings(false)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-white/[0.06] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>

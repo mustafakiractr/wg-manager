@@ -192,18 +192,6 @@ app = FastAPI(
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-# Health check endpoint
-@app.get("/health", tags=["Health"])
-async def health_check():
-    """
-    Uygulama sağlık durumu kontrolü
-    """
-    return {
-        "status": "healthy",
-        "version": "1.0.0",
-        "environment": settings.ENVIRONMENT
-    }
-
 # Validation error handler - Detaylı hata mesajları için
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
@@ -316,13 +304,16 @@ async def root():
     return {"success": True, "message": "MikroTik Router Yönetim API", "version": "1.0.0"}
 
 
-@app.get("/health")
+@app.get("/health", tags=["Health"])
+@app.get("/api/v1/health", tags=["Health"])
 async def health_check():
-    """Detaylı sağlık kontrolü"""
+    """Uygulama sağlık durumu kontrolü"""
     return {
         "success": True,
         "status": "healthy",
-        "service": "router-manager-api"
+        "service": "router-manager-api",
+        "version": "1.0.0",
+        "environment": settings.ENVIRONMENT
     }
 
 

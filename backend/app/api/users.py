@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, EmailStr, field_validator
-from app.security.auth import get_current_user
+from app.security.auth import get_current_user, verify_password
 from app.models.user import User
 from app.database.database import get_db
 from sqlalchemy import select
@@ -175,8 +175,8 @@ async def change_own_password(
         if len(password_bytes) > 72:
             raise HTTPException(status_code=400, detail="Şifre en fazla 72 byte olabilir")
 
-        # Mevcut şifreyi kontrol et
-        if not pwd_context.verify(password_data.current_password, current_user.hashed_password):
+        # Mevcut şifreyi kontrol et (bcrypt doğrudan — passlib + bcrypt5 uyumsuz)
+        if not verify_password(password_data.current_password, current_user.hashed_password):
             raise HTTPException(status_code=400, detail="Mevcut şifre yanlış")
 
         # Yeni şifreyi hash'le ve kaydet
@@ -456,7 +456,7 @@ async def change_password(
         
         # Kendi şifresini değiştiriyorsa mevcut şifreyi kontrol et
         if is_own_account and not is_admin:
-            if not pwd_context.verify(password_data.current_password, user.hashed_password):
+            if not verify_password(password_data.current_password, user.hashed_password):
                 raise HTTPException(status_code=400, detail="Mevcut şifre yanlış")
         
         # Yeni şifreyi hash'le ve kaydet

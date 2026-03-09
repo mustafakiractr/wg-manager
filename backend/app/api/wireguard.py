@@ -20,6 +20,7 @@ from app.services.notification_service import (
 from sqlalchemy import select, delete
 from app.services.peer_handshake_service import track_peer_status, get_peer_logs, get_peer_status_summary
 from app.utils.qrcode_generator import generate_qrcode
+from app.utils.redis_cache import invalidate_pattern
 from sqlalchemy.ext.asyncio import AsyncSession
 from datetime import timezone, timedelta
 from app.utils.datetime_helper import utcnow
@@ -29,6 +30,7 @@ import base64
 import os
 import logging
 import re
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -194,19 +196,11 @@ def generate_wireguard_keys():
         
         return private_key, public_key
     except (subprocess.CalledProcessError, FileNotFoundError):
-        # wg komutu yoksa, Python ile oluştur
-        # WireGuard anahtarları 32 byte (256 bit) random data'dan oluşur
-        private_key_bytes = os.urandom(32)
-        private_key = base64.b64encode(private_key_bytes).decode('utf-8')
-        
-        # Public key, private key'den türetilir (Curve25519)
-        # Bu basit bir yaklaşım, gerçekte Curve25519 kullanılmalı
-        # Ancak WireGuard için wg komutu gerekli
-        # Şimdilik random bir public key oluşturalım
-        public_key_bytes = os.urandom(32)
-        public_key = base64.b64encode(public_key_bytes).decode('utf-8')
-        
-        logger.warning("wg komutu bulunamadı, random anahtarlar oluşturuldu. Gerçek WireGuard anahtarları için wg komutu gerekli.")
+        # wg komutu yoksa cryptography kütüphanesi ile X25519 anahtar çifti üret
+        x25519_key = X25519PrivateKey.generate()
+        private_key = base64.b64encode(x25519_key.private_bytes_raw()).decode('utf-8')
+        public_key  = base64.b64encode(x25519_key.public_key().public_bytes_raw()).decode('utf-8')
+        logger.warning("wg komutu bulunamadı; X25519 (cryptography kütüphanesi) ile geçerli anahtar çifti oluşturuldu.")
         return private_key, public_key
 
 
@@ -3192,13 +3186,18 @@ async def bulk_enable_peers(
         
         success_count = len(results["success"])
         failed_count = len(results["failed"])
-        
+
+        # Peer cache'ini temizle (bulk işlem sonrası UI güncel veri alsın)
+        if results["success"]:
+            invalidate_pattern(f"wireguard_peers:{operation.interface}")
+            logger.info(f"✅ Cache temizlendi: wireguard_peers:{operation.interface}")
+
         return {
             "success": failed_count == 0,
             "message": f"{success_count} peer başarıyla aktif edildi, {failed_count} başarısız",
             "results": results
         }
-    
+
     except Exception as e:
         logger.error(f"❌ Toplu peer aktif etme hatası: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -3262,13 +3261,18 @@ async def bulk_disable_peers(
         
         success_count = len(results["success"])
         failed_count = len(results["failed"])
-        
+
+        # Peer cache'ini temizle (bulk işlem sonrası UI güncel veri alsın)
+        if results["success"]:
+            invalidate_pattern(f"wireguard_peers:{operation.interface}")
+            logger.info(f"✅ Cache temizlendi: wireguard_peers:{operation.interface}")
+
         return {
             "success": failed_count == 0,
             "message": f"{success_count} peer başarıyla pasif edildi, {failed_count} başarısız",
             "results": results
         }
-    
+
     except Exception as e:
         logger.error(f"❌ Toplu peer pasif etme hatası: {e}")
         raise HTTPException(status_code=500, detail=str(e))

@@ -103,15 +103,6 @@ export const togglePeer = async (peerId, interfaceName, currentDisabled) => {
   // LOJİK: currentDisabled true ise peer pasif → aktif et (enable=true)
   //        currentDisabled false ise peer aktif → pasif et (enable=false)
   const enable = currentDisabled  // Doğru lojik: currentDisabled direkt enable olur
-  
-  console.log('togglePeer API çağrısı:', {
-    peerId,
-    interfaceName,
-    currentDisabled,
-    enable,
-    url: `/wg/peer/${encodeURIComponent(peerId)}/toggle?interface=${encodeURIComponent(interfaceName)}&enable=${enable}`
-  })
-  
   const response = await api.post(`/wg/peer/${encodeURIComponent(peerId)}/toggle?interface=${encodeURIComponent(interfaceName)}&enable=${enable}`)
   return response.data
 }

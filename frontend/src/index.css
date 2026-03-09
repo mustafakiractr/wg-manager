@@ -1,60 +1,133 @@
 /**
  * Global CSS stilleri
- * Tailwind CSS ve temel stil tanımlamaları
+ * Tailwind CSS + DM Sans / JetBrains Mono font sistemi
  */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+    @apply bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans antialiased;
+  }
+
+  /* Özel scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 dark:bg-gray-800 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-300 dark:bg-gray-700;
   }
 }
 
 @layer components {
+  /* ─── Butonlar ───────────────────────────────────────────── */
   .btn {
-    @apply px-4 py-2 rounded-lg font-medium transition-colors;
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           inline-flex items-center gap-2 text-sm select-none;
   }
-  
+
   .btn-primary {
-    @apply bg-primary-600 text-white hover:bg-primary-700;
+    @apply bg-primary-500 text-white hover:bg-primary-600
+           shadow-sm hover:shadow-glow-sm active:scale-[0.97];
   }
-  
+
   .btn-secondary {
-    @apply bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 hover:bg-gray-300 dark:hover:bg-gray-600;
+    @apply bg-gray-100 dark:bg-white/[0.06] text-gray-700 dark:text-gray-300
+           hover:bg-gray-200 dark:hover:bg-white/[0.10]
+           border border-gray-200 dark:border-white/[0.08]
+           active:scale-[0.97];
   }
-  
+
   .btn-danger {
-    @apply bg-red-600 text-white hover:bg-red-700;
+    @apply bg-red-500 text-white hover:bg-red-600
+           shadow-sm active:scale-[0.97];
   }
-  
+
+  /* ─── Kart ───────────────────────────────────────────────── */
   .card {
-    @apply bg-white dark:bg-gray-800 rounded-lg shadow-md p-6;
+    @apply bg-white dark:bg-gray-900
+           rounded-xl border border-gray-100 dark:border-white/[0.07]
+           shadow-sm p-6 animate-fade-in;
   }
-  
+
+  /* ─── Input ──────────────────────────────────────────────── */
   .input {
-    @apply w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg
-           bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100
-           focus:outline-none focus:ring-2 focus:ring-primary-500;
+    @apply w-full px-3.5 py-2.5
+           border border-gray-200 dark:border-white/[0.10] rounded-lg
+           bg-white dark:bg-white/[0.04]
+           text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-600
+           focus:outline-none focus:ring-2 focus:ring-primary-500/40
+           focus:border-primary-500/60
+           transition-all duration-200 text-sm;
+  }
+
+  /* ─── Navigasyon ─────────────────────────────────────────── */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg
+           transition-all duration-150 text-sm font-medium
+           border-l-2 border-transparent;
+  }
+
+  .nav-link-active {
+    @apply bg-primary-50 dark:bg-primary-500/10
+           text-primary-600 dark:text-primary-400
+           border-primary-500;
+  }
+
+  .nav-link-inactive {
+    @apply text-gray-500 dark:text-gray-400
+           hover:bg-gray-50 dark:hover:bg-white/[0.04]
+           hover:text-gray-700 dark:hover:text-gray-200;
+  }
+
+  /* ─── Durum göstergesi ───────────────────────────────────── */
+  .status-dot-online {
+    @apply w-2 h-2 rounded-full bg-emerald-500 animate-pulse
+           shadow-[0_0_6px_rgba(16,185,129,0.7)];
+  }
+
+  .status-dot-offline {
+    @apply w-2 h-2 rounded-full bg-red-400;
   }
 }
 
 @layer utilities {
+  /* ─── Animasyonlar ───────────────────────────────────────── */
+  /* Not: fade-in, slide-up, blob, blob-slow, glow-pulse tailwind.config.js'de
+     tanımlandığından burada duplicate tanımlanmıyor. */
   @keyframes slide-in-right {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
   }
 
   .animate-slide-in-right {
     animation: slide-in-right 0.3s ease-out;
   }
+
+  /* ─── Cam efekti ─────────────────────────────────────────── */
+  .glass {
+    @apply bg-white/60 dark:bg-white/[0.04]
+           backdrop-blur-md
+           border border-white/70 dark:border-white/[0.08];
+  }
+
+  /* ─── Yazı tipi yardımcıları ─────────────────────────────── */
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
-
-

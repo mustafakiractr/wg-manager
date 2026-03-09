@@ -148,16 +148,28 @@ async def get_session_by_token(db: AsyncSession, session_token: str) -> Optional
 
 async def update_session_activity(db: AsyncSession, session_id: int):
     """
-    Session'ın last_activity zamanını günceller
-
-    Args:
-        db: Database session
-        session_id: Session ID
+    Session'ın last_activity ve expires_at zamanını günceller.
+    Sliding session: her aktif istekte expires_at öne alınır,
+    böylece sürekli kullanan bir kullanıcının session'ı hiç ölmez.
     """
+    # Session'ın remember_me değerini çekerek doğru süreyi belirle
+    result = await db.execute(
+        select(Session.remember_me).where(Session.id == session_id)
+    )
+    row = result.first()
+    if row is None:
+        return
+
+    remember_me = row[0]
+    if remember_me:
+        new_expires = utcnow() + timedelta(days=settings.SESSION_REMEMBER_ME_DAYS)
+    else:
+        new_expires = utcnow() + timedelta(minutes=settings.SESSION_EXPIRE_MINUTES)
+
     await db.execute(
         update(Session)
         .where(Session.id == session_id)
-        .values(last_activity=utcnow())
+        .values(last_activity=utcnow(), expires_at=new_expires)
     )
     await db.commit()
 

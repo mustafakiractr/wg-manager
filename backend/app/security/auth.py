@@ -45,15 +45,14 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     Returns:
         Şifreler eşleşirse True
     """
-    # bcrypt versiyonu sorununu önlemek için doğrudan bcrypt kullan
+    # bcrypt 5.x ile doğrudan checkpw kullan (passlib 1.7.4 + bcrypt 5.x uyumsuz)
     import bcrypt
     try:
         password_bytes = plain_password.encode('utf-8')
         hashed_bytes = hashed_password.encode('utf-8')
         return bcrypt.checkpw(password_bytes, hashed_bytes)
     except Exception:
-        # Fallback olarak passlib kullan
-        return pwd_context.verify(plain_password, hashed_password)
+        return False
 
 
 def get_password_hash(password: str) -> str:
